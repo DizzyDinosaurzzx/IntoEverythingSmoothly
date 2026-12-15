@@ -40,8 +40,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: /tmp/quartz/package-lock.json
 
       - name: Install Quartz Dependencies
         working-directory: /tmp/quartz

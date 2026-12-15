@@ -1,0 +1,90 @@
+@use "../../styles/variables.scss" as *;
+
+// ============================================================================
+// Collapsible Left & Right Sidebars (Desktop)
+// ============================================================================
+
+// Pin .center explicitly to the middle grid column so hiding .sidebar.left
+// never causes CSS Grid to auto-place .center into the 0px left track.
+@media all and ($desktop) {
+  .page > #quartz-body > .center {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+:root[data-hide-left="true"] {
+  --pn-left-col: 0px;
+
+  @media all and ($desktop) {
+    .page > #quartz-body > .sidebar.left {
+      display: none;
+    }
+  }
+}
+
+:root[data-hide-right="true"] {
+  --pn-right-col: 0px;
+
+  @media all and ($desktop) {
+    .page > #quartz-body > .sidebar.right {
+      display: none;
+    }
+  }
+}
+
+.sidebar-toggles {
+  @media all and not ($desktop) {
+    display: none !important;
+  }
+}
+
+.sidebar-toggle-btn {
+  position: fixed;
+  top: 1.15rem;
+  z-index: 150;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: var(--pn-ui-radius, 7px);
+  border: 1px solid color-mix(in srgb, var(--pn-rule, var(--lightgray)) 80%, transparent);
+  background: color-mix(in srgb, var(--pn-surface, var(--light)) 76%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  color: var(--pn-muted, var(--gray));
+  opacity: 0.72;
+  transition:
+    opacity 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+
+  & svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  &:hover {
+    opacity: 1;
+    color: var(--pn-accent, var(--secondary));
+    border-color: var(--pn-accent, var(--secondary));
+  }
+
+  &.is-hidden {
+    opacity: 0.92;
+    color: var(--pn-accent, var(--secondary));
+    border-color: color-mix(in srgb, var(--pn-accent, var(--secondary)) 55%, transparent);
+  }
+}
+
+.sidebar-toggle-left {
+  left: 1.15rem;
+}
+
+.sidebar-toggle-right {
+  right: 1.15rem;
+}

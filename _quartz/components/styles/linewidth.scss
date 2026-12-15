@@ -1,0 +1,179 @@
+@use "../../styles/variables.scss" as *;
+
+// ============================================================================
+// Dynamic reading column width
+// ============================================================================
+
+:root {
+  --pn-page-width: 1200px;
+  --pn-sidebar-width: 260px;
+  --pn-left-col: var(--pn-sidebar-width);
+  --pn-right-col: var(--pn-sidebar-width);
+}
+
+.page {
+  max-width: min(100vw, calc(var(--pn-page-width, 1200px) + var(--pn-left-col) + var(--pn-right-col) + 48px));
+  transition: max-width 0.16s ease;
+
+  & > #quartz-body {
+    @media all and ($desktop) {
+      grid-template-columns: var(--pn-left-col) minmax(0, 1fr) var(--pn-right-col);
+    }
+
+    & > .center,
+    & > .page-header,
+    & > footer {
+      min-width: 0;
+      width: 100%;
+      max-width: var(--pn-page-width, 1200px);
+      margin-left: auto;
+      margin-right: auto;
+      box-sizing: border-box;
+    }
+
+    @media all and ($desktop) {
+      & > .center,
+      & > .page-header,
+      & > footer {
+        padding-inline: 1.25rem;
+      }
+    }
+  }
+}
+
+:root[data-line-width-mode="full"] {
+  .page {
+    max-width: 100vw;
+
+    & > #quartz-body {
+      & > .center,
+      & > .page-header,
+      & > footer {
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// LineWidth toolbar button & popover
+// ============================================================================
+
+.linewidth {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.linewidth-btn {
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  background: none;
+  border: none;
+  width: 20px;
+  height: 32px;
+  margin: 0;
+  color: var(--darkgray);
+  flex-shrink: 0;
+
+  & svg {
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    top: calc(50% - 9.5px);
+    left: 0;
+    stroke: var(--darkgray);
+    transition: stroke 0.14s ease;
+  }
+
+  &:hover svg {
+    stroke: var(--secondary);
+  }
+}
+
+.linewidth.open .linewidth-btn svg {
+  stroke: var(--secondary);
+}
+
+.linewidth-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 120;
+  width: 224px;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--pn-rule, var(--lightgray));
+  background: color-mix(in srgb, var(--pn-surface, var(--light)) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 14%);
+  font-family: var(--pn-label, var(--bodyFont));
+}
+
+.linewidth.open .linewidth-popover {
+  display: block;
+}
+
+.linewidth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  font-size: 0.8rem;
+}
+
+.linewidth-label {
+  color: var(--pn-muted, var(--gray));
+}
+
+.linewidth-value {
+  font-family: var(--pn-mono, var(--codeFont));
+  font-size: 0.78rem;
+  color: var(--pn-accent, var(--secondary));
+  font-variant-numeric: tabular-nums;
+}
+
+.linewidth-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+  margin-bottom: 0.65rem;
+
+  & button {
+    cursor: pointer;
+    border: 1px solid var(--pn-rule, var(--lightgray));
+    background: transparent;
+    color: var(--pn-ink, var(--darkgray));
+    border-radius: 6px;
+    padding: 0.28rem 0.2rem;
+    font-family: inherit;
+    font-size: 0.76rem;
+    line-height: 1.2;
+    transition:
+      background-color 0.12s ease,
+      border-color 0.12s ease,
+      color 0.12s ease;
+
+    &:hover {
+      border-color: var(--pn-accent, var(--secondary));
+      color: var(--pn-accent, var(--secondary));
+    }
+
+    &.active {
+      background: var(--pn-accent, var(--secondary));
+      border-color: var(--pn-accent, var(--secondary));
+      color: #ffffff;
+    }
+  }
+}
+
+.linewidth-slider {
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--pn-accent, var(--secondary));
+}

@@ -1,0 +1,797 @@
+@use "./base.scss";
+@use "./et-book.scss";
+
+// ============================================================================
+// PaperNotes for Quartz 4 — synced with Vault Style Settings
+// ============================================================================
+
+:root {
+  // --- Claude light palette ---
+  --pn-bg: #FAF9F5;
+  --pn-bg-alt: #F3F1EA;
+  --pn-chrome: #ECE9E0;
+  --pn-sidebar: #F5F3EC;
+  --pn-ink: #1F1E1D;
+  --pn-muted: #5E5D59;
+  --pn-faint: #87867F;
+  --pn-rule: #DEDCD1;
+  --pn-accent: #C96442;
+  --pn-bold-color: #C96442;
+  --pn-italic-color: #1F1E1D;
+  --pn-inline-code-color: #8B5A46;
+  --pn-unresolved: #9A9284;
+  --pn-mark: rgb(217 119 87 / 18%);
+  --pn-wash: color-mix(in srgb, var(--pn-accent) 12%, transparent);
+  --pn-surface: #FFFFFF;
+
+  // Muted semantic palette (callouts & tags)
+  --pn-tag-slate: #5D768B;
+  --pn-tag-moss: #617B62;
+  --pn-tag-ochre: #8B7045;
+  --pn-tag-plum: #7B6987;
+  --pn-tag-teal: #527D7A;
+  --pn-tag-rust: #926A56;
+  --pn-tag-rose: #9B6161;
+  --pn-tag-olive: #727A55;
+
+  // Rainbow folder palette (Morandi — pn-folder-rainbow)
+  --pn-rb-1: #9B6161;
+  --pn-rb-2: #527D7A;
+  --pn-rb-3: #8B7045;
+  --pn-rb-4: #617B62;
+  --pn-rb-5: #7B6987;
+  --pn-rb-6: #5D768B;
+  --pn-rb-7: #926A56;
+  --pn-rb-8: #727A55;
+  --pn-rb-9: #8E6676;
+  --pn-rb-10: #646E8C;
+
+  // Code palette — pn-code-follow (One Light in light mode)
+  --pn-code-bg: #F4F2EC;
+  --pn-code-fg: #383A42;
+  --pn-code-label: #A0A1A7;
+  --pn-code-select: #E5E5E6;
+  --pn-code-copy-bg: rgb(0 0 0 / 5%);
+  --pn-code-copy-hover: rgb(0 0 0 / 10%);
+
+  // Typography stacks (Latin MUST NOT end with generic `serif`, or CJK never reaches --pn-font-cjk / --pn-font-cjk-italic!)
+  --pn-font-latin: "Anthropic Serif Web", "Anthropic Serif Web Text", "et-book", "Newsreader", Charter, Georgia;
+  --pn-font-cjk: "Anthropic Serif Web", "Anthropic Serif Web Text", "Noto Serif SC", "Songti SC", "Source Han Serif SC", "SimSun", serif;
+  --pn-font-latin-italic: "et-book", "Newsreader", Charter, Georgia;
+  --pn-font-cjk-italic: "LXGW WenKai", "霞鹜文楷", "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", serif;
+  --pn-font-ui: "et-book", "Newsreader", Palatino, "Noto Serif SC", "Songti SC", serif;
+  --pn-font-label: "Gill Sans", "Gill Sans MT", Seravek, "PingFang SC", sans-serif;
+  --pn-font-mono: "Maple Mono NF CN", "Maple Mono", "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  --pn-text: var(--pn-font-latin), var(--pn-font-cjk);
+  --pn-italic: var(--pn-font-latin-italic), var(--pn-font-cjk-italic);
+  --pn-bold: var(--pn-font-latin), var(--pn-font-cjk);
+  --pn-ui: var(--pn-font-ui);
+  --pn-label: var(--pn-font-label);
+  --pn-mono: var(--pn-font-mono);
+
+  // Synced with Style Settings: line-height = 2, ui-radius = 7px
+  --pn-line-height: 2;
+  --pn-ui-radius: 7px;
+
+  --headerFont: var(--pn-italic);
+  --bodyFont: var(--pn-text);
+  --codeFont: var(--pn-mono);
+}
+
+:root[saved-theme="dark"] {
+  // --- Pure-black dark base (pn-dark-black) ---
+  --pn-bg: #111112;
+  --pn-bg-alt: #18181A;
+  --pn-chrome: #000000;
+  --pn-sidebar: #0B0B0C;
+  --pn-ink: #E6E4DF;
+  --pn-muted: #9E9C97;
+  --pn-faint: #75736F;
+  --pn-rule: #2A2A2C;
+  --pn-accent: #D97757;
+  --pn-bold-color: #D97757;
+  --pn-italic-color: #ECEAE2;
+  --pn-inline-code-color: #CFA38B;
+  --pn-unresolved: #8E887B;
+  --pn-mark: rgb(217 119 87 / 22%);
+  --pn-wash: color-mix(in srgb, var(--pn-accent) 14%, transparent);
+  --pn-surface: #18181A;
+
+  --pn-tag-slate: #9AB3C7;
+  --pn-tag-moss: #9CB59D;
+  --pn-tag-ochre: #C9B186;
+  --pn-tag-plum: #B6A4C4;
+  --pn-tag-teal: #8FBAB6;
+  --pn-tag-rust: #C8A18D;
+  --pn-tag-rose: #CE9898;
+  --pn-tag-olive: #AEB690;
+
+  --pn-rb-1: #CE9898;
+  --pn-rb-2: #8FBAB6;
+  --pn-rb-3: #C9B186;
+  --pn-rb-4: #9CB59D;
+  --pn-rb-5: #B6A4C4;
+  --pn-rb-6: #9AB3C7;
+  --pn-rb-7: #C8A18D;
+  --pn-rb-8: #AEB690;
+  --pn-rb-9: #C7A1B0;
+  --pn-rb-10: #A2ACC9;
+
+  // One Dark Pro Night Flat in dark mode
+  --pn-code-bg: #16191D;
+  --pn-code-fg: #ABB2BF;
+  --pn-code-label: #5C6370;
+  --pn-code-select: #3E4451;
+  --pn-code-copy-bg: rgb(255 255 255 / 7%);
+  --pn-code-copy-hover: rgb(255 255 255 / 14%);
+}
+
+// ============================================================================
+// Base & CJK typesetting (pn-cjk-autospace: false)
+// ============================================================================
+
+body {
+  background-color: var(--pn-bg);
+  color: var(--pn-ink);
+  font-family: var(--pn-text);
+  line-height: var(--pn-line-height);
+  font-synthesis: weight;
+  font-synthesis-style: none; // CJK falls back to upright Kaiti/WenKai, never a fake slant
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--pn-accent) 25%, transparent);
+}
+
+article {
+  font-size: 1.08rem;
+  line-height: var(--pn-line-height);
+  line-break: strict;
+
+  @supports (text-spacing-trim: space-all) {
+    text-spacing-trim: space-all;
+  }
+}
+
+// ============================================================================
+// Page Title, Article Title & Tufte Headings (synced with Style Settings)
+//   H1: right-aligned + double accent underline (pn-h1-align-right, pn-h1-ul-double)
+//   H2: centered + short 2.5em accent underline (pn-h2-align-center, pn-h2-ul-short)
+//   H3: vertical bar prefix (pn-h3-prefix-vertical)
+//   H4: circular dot prefix (pn-h4-prefix-dot)
+//   H5: upright semibold 1.08em
+//   H6: upright semibold 1.02em muted (pn-h6-size-ratio: 1.02)
+// ============================================================================
+
+.page-title {
+  font-family: var(--pn-ui);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+
+  a {
+    color: var(--pn-ink);
+    &:hover {
+      color: var(--pn-accent);
+    }
+  }
+}
+
+.article-title {
+  font-family: var(--pn-text);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 2.35rem;
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  color: var(--pn-ink);
+  margin-top: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+article {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--pn-italic);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--pn-ink);
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+
+  // H1: right-aligned + double underline
+  h1 {
+    font-size: 2em;
+    text-align: right;
+    position: relative;
+    margin-top: 2.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid var(--pn-accent);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -6px;
+      height: 1px;
+      background: var(--pn-accent);
+    }
+  }
+
+  // H2: centered + short underline
+  h2 {
+    font-size: 1.6em;
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 0.8rem;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 2.5em;
+      height: 1px;
+      background: var(--pn-accent);
+      margin: 0.22em auto 0 auto;
+    }
+  }
+
+  // H3: vertical bar prefix
+  h3 {
+    font-size: 1.35em;
+    text-align: left;
+    margin-top: 1.6rem;
+    margin-bottom: 0.55rem;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 0.1em;
+      height: 0.85em;
+      margin-inline-end: 0.4em;
+      border-radius: 0;
+      background-color: var(--pn-accent);
+      vertical-align: middle;
+    }
+  }
+
+  // H4: dot prefix
+  h4 {
+    font-size: 1.2em;
+    text-align: left;
+    margin-top: 1.4rem;
+    margin-bottom: 0.45rem;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 0.24em;
+      height: 0.24em;
+      margin-inline-end: 0.4em;
+      border-radius: 50%;
+      background-color: var(--pn-accent);
+      vertical-align: middle;
+    }
+  }
+
+  h5,
+  h6 {
+    font-family: var(--pn-bold);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  h5 {
+    font-size: 1.08em;
+    color: var(--pn-ink);
+  }
+
+  h6 {
+    font-size: 1.02em;
+    color: var(--pn-muted);
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) code {
+    font-size: 0.8em;
+  }
+}
+
+// ============================================================================
+// Emphasis, Blockquotes, Links, Highlights & Rules
+// ============================================================================
+
+.page article {
+  strong,
+  b,
+  p > strong,
+  li > strong {
+    font-family: var(--pn-bold);
+    font-weight: 700;
+    color: var(--pn-bold-color);
+  }
+}
+
+article {
+  em,
+  i {
+    font-family: var(--pn-italic);
+    font-style: italic;
+    color: var(--pn-italic-color);
+  }
+
+  // Tufte blockquote: borderless, indented, italic (exclude Quartz <blockquote class="callout">)
+  blockquote:not(.callout) {
+    border-left: none;
+    margin: 1.25rem 0 1.25rem 2.2rem;
+    padding-left: 0;
+    color: var(--pn-ink);
+    font-family: var(--pn-italic);
+    font-style: italic;
+
+    :is(footer, cite),
+    p:last-child em:only-child {
+      display: block;
+      text-align: right;
+      font-family: var(--pn-text);
+      font-style: normal;
+      font-size: 0.92em;
+      color: var(--pn-muted);
+      margin-top: 0.45rem;
+    }
+  }
+
+  // Links: italic, hairline underline, terracotta hover
+  a:not(.tag-link):not(.role-anchor) {
+    font-family: var(--pn-italic);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--pn-ink);
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 0.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--pn-ink) 45%, transparent);
+    transition: color 0.14s ease, text-decoration-color 0.14s ease;
+
+    &:hover {
+      color: var(--pn-accent);
+      text-decoration-color: var(--pn-accent);
+    }
+
+    &.external {
+      .external-icon {
+        display: none;
+      }
+
+      &::after {
+        content: "↗";
+        font-family: var(--pn-ui);
+        font-style: normal;
+        font-size: 0.7em;
+        margin-inline-start: 0.12em;
+        color: var(--pn-faint);
+        vertical-align: super;
+        line-height: 0;
+      }
+    }
+  }
+
+  // Highlight: soft terracotta wash + 2px accent underline
+  mark,
+  .text-highlight {
+    background: var(--pn-mark);
+    color: inherit;
+    text-decoration: underline 2px var(--pn-accent);
+    text-underline-offset: 3px;
+    padding: 0 0.08em;
+    border-radius: 2px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--pn-rule);
+    margin: 2rem 0;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  li::marker {
+    color: var(--pn-muted);
+  }
+
+  img {
+    border-radius: calc(var(--pn-ui-radius) * 0.5);
+  }
+
+  figcaption {
+    font-family: var(--pn-italic);
+    font-style: italic;
+    font-size: 0.9em;
+    color: var(--pn-muted);
+    margin-top: 0.4rem;
+    text-align: center;
+  }
+}
+
+// Dark-mode image blend inversion + hover reveal (pn-img-invert-blend, pn-img-invert-hover)
+:root[saved-theme="dark"] article {
+  img {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: lighten;
+    transition: filter 0.18s ease;
+  }
+
+  img[alt*="no-invert"],
+  img[src*="#no-invert"] {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  img:hover {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+
+// ============================================================================
+// Callouts — PaperNotes Tufte style (title scale 110%, icon hidden)
+// ============================================================================
+
+.callout {
+  --pn-callout-hue: var(--pn-muted);
+  border: 1.5px solid color-mix(in srgb, var(--pn-faint) 40%, var(--pn-rule));
+  border-radius: var(--pn-ui-radius);
+  padding: 0.65rem 1.25rem 0.85rem;
+  background: transparent;
+  color: var(--pn-ink);
+  margin: 1.25rem 0;
+  box-shadow: none;
+
+  &[data-callout="note"],
+  &[data-callout="abstract"],
+  &[data-callout="summary"],
+  &[data-callout="tldr"] {
+    --pn-callout-hue: var(--pn-tag-slate);
+  }
+
+  &[data-callout="info"],
+  &[data-callout="todo"] {
+    --pn-callout-hue: var(--pn-tag-teal);
+  }
+
+  &[data-callout="tip"],
+  &[data-callout="hint"],
+  &[data-callout="important"],
+  &[data-callout="success"],
+  &[data-callout="check"],
+  &[data-callout="done"] {
+    --pn-callout-hue: var(--pn-tag-moss);
+  }
+
+  &[data-callout="warning"],
+  &[data-callout="caution"],
+  &[data-callout="attention"] {
+    --pn-callout-hue: var(--pn-tag-ochre);
+  }
+
+  &[data-callout="danger"],
+  &[data-callout="error"],
+  &[data-callout="bug"],
+  &[data-callout="failure"],
+  &[data-callout="fail"],
+  &[data-callout="missing"] {
+    --pn-callout-hue: var(--pn-tag-rose);
+  }
+
+  &[data-callout="example"] {
+    --pn-callout-hue: var(--pn-tag-plum);
+  }
+
+  &[data-callout="proof"] {
+    --pn-callout-hue: var(--pn-tag-olive);
+  }
+
+  &[data-callout="question"],
+  &[data-callout="help"],
+  &[data-callout="faq"] {
+    --pn-callout-hue: var(--pn-tag-rust);
+  }
+
+  &[data-callout="quote"],
+  &[data-callout="cite"] {
+    --pn-callout-hue: var(--pn-muted);
+  }
+
+  & > .callout-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    padding: 0 0 0.35rem 0;
+    color: var(--pn-callout-hue);
+    font-family: var(--pn-italic);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1em; // pn-callout-title-scale: 110
+    text-align: center;
+
+    .callout-icon {
+      display: none; // pn-callout-icon: false
+    }
+
+    .callout-title-inner {
+      font-weight: 400;
+      font-style: italic;
+
+      & > p {
+        color: var(--pn-callout-hue);
+        margin: 0;
+      }
+    }
+
+    .fold-callout-icon {
+      background-color: var(--pn-callout-hue);
+    }
+  }
+
+  & > .callout-content {
+    padding: 0;
+    text-align: left;
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &[data-callout="epigraph"] {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    margin: 1.8rem 2.2rem 2rem;
+    padding: 0;
+    font-family: var(--pn-italic);
+    font-style: italic;
+
+    & > .callout-title {
+      display: none;
+    }
+
+    & > .callout-content p:last-child {
+      text-align: right;
+      font-family: var(--pn-text);
+      font-style: normal;
+      color: var(--pn-muted);
+      font-size: 0.92em;
+      margin-top: 0.5rem;
+    }
+  }
+
+  &[data-callout="blank"] {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+
+    & > .callout-title {
+      display: none;
+    }
+  }
+}
+
+// ============================================================================
+// Tables — Booktabs three-line + centered + header tint (pn-table-header-tint)
+// ============================================================================
+
+article .table-container {
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--pn-text);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.9em;
+  line-height: 1.5;
+  margin-inline: auto;
+  border: none;
+  border-top: 0.09em solid var(--pn-ink);
+  border-bottom: 0.09em solid var(--pn-ink);
+  background: transparent;
+
+  thead tr {
+    border-bottom: 0.055em solid var(--pn-ink);
+    background: transparent;
+  }
+
+  thead th,
+  thead td {
+    background: color-mix(in srgb, var(--pn-accent) 7%, transparent);
+  }
+
+  th,
+  td {
+    border: none;
+    padding: 0.45em 0.95em;
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  th[align="right"],
+  td[align="right"] {
+    text-align: right;
+  }
+
+  th {
+    font-family: var(--pn-bold);
+    font-weight: 600;
+    font-style: normal;
+    color: var(--pn-ink);
+  }
+
+  tbody tr {
+    border: none;
+    background: transparent;
+  }
+}
+
+// ============================================================================
+// Code — Follow theme (One Light in light / One Dark Pro Night Flat in dark)
+// ============================================================================
+
+article pre {
+  background-color: var(--pn-code-bg) !important;
+  color: var(--pn-code-fg);
+  border: 1px solid color-mix(in srgb, var(--pn-rule) 55%, transparent);
+  border-radius: var(--pn-ui-radius);
+  padding: 1.05em 1.25em;
+  margin: 1.25rem 0;
+  font-family: var(--pn-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+
+  & > code {
+    background: transparent !important;
+    color: var(--pn-code-fg);
+    padding: 0;
+    font-family: var(--pn-mono);
+    font-size: 1em;
+  }
+
+  ::selection {
+    background: var(--pn-code-select);
+  }
+}
+
+figure[data-rehype-pretty-code-figure] {
+  margin: 1.25rem 0;
+
+  figcaption[data-rehype-pretty-code-title] {
+    font-family: var(--pn-ui);
+    font-size: 0.8rem;
+    color: var(--pn-code-label);
+    background-color: var(--pn-code-bg);
+    border-top-left-radius: var(--pn-ui-radius);
+    border-top-right-radius: var(--pn-ui-radius);
+    padding: 0.45rem 1rem 0;
+    text-align: left;
+  }
+
+  .clipboard-button {
+    background: var(--pn-code-copy-bg);
+    border: none;
+    border-radius: 6px;
+    color: var(--pn-code-label);
+
+    &:hover {
+      background: var(--pn-code-copy-hover);
+      color: var(--pn-code-fg);
+    }
+  }
+}
+
+article :not(pre) > code {
+  font-family: var(--pn-mono);
+  font-size: 0.84em;
+  color: var(--pn-inline-code-color);
+  background-color: color-mix(in srgb, var(--pn-ink) 5.5%, transparent);
+  border: none;
+  border-radius: 5px;
+  padding: 0.12em 0.36em;
+}
+
+// ============================================================================
+// Math (KaTeX)
+// ============================================================================
+
+article :is(strong, b) .katex {
+  color: var(--pn-bold-color);
+}
+
+.katex-display {
+  margin: 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.2em;
+}
+
+// ============================================================================
+// Explorer Rainbow Folders (pn-folder-rainbow), Tags & Liquid Glass Chrome
+// ============================================================================
+
+.explorer .explorer-ul > li {
+  &:nth-child(10n + 1) .folder-container .folder-button { color: var(--pn-rb-1); }
+  &:nth-child(10n + 2) .folder-container .folder-button { color: var(--pn-rb-2); }
+  &:nth-child(10n + 3) .folder-container .folder-button { color: var(--pn-rb-3); }
+  &:nth-child(10n + 4) .folder-container .folder-button { color: var(--pn-rb-4); }
+  &:nth-child(10n + 5) .folder-container .folder-button { color: var(--pn-rb-5); }
+  &:nth-child(10n + 6) .folder-container .folder-button { color: var(--pn-rb-6); }
+  &:nth-child(10n + 7) .folder-container .folder-button { color: var(--pn-rb-7); }
+  &:nth-child(10n + 8) .folder-container .folder-button { color: var(--pn-rb-8); }
+  &:nth-child(10n + 9) .folder-container .folder-button { color: var(--pn-rb-9); }
+  &:nth-child(10n + 10) .folder-container .folder-button { color: var(--pn-rb-10); }
+}
+
+a.internal.tag-link {
+  font-family: var(--pn-label);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  background-color: var(--pn-wash);
+  color: var(--pn-accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.popover .popover-inner {
+  background: color-mix(in srgb, var(--pn-surface) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--pn-rule);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+}
+
+.search > .search-container > .search-space {
+  background: color-mix(in srgb, var(--pn-surface) 92%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--pn-rule);
+  border-radius: 12px;
+}
+
+.explorer,
+.toc,
+.backlinks {
+  font-family: var(--pn-ui);
+}
+
+.content-meta {
+  font-family: var(--pn-label);
+  font-size: 0.85rem;
+  color: var(--pn-muted);
+}
+
+footer {
+  font-family: var(--pn-ui);
+  color: var(--pn-muted);
+  border-top: 1px solid var(--pn-rule);
+  padding-top: 1.2rem;
+}

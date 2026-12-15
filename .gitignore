@@ -8,3 +8,9 @@ tsconfig.tsbuildinfo
 private/
 .replit
 replit.nix
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+  
